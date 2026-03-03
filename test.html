@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>데이트 신청 ❤️</title>
+    <style>
+        /* 기본 스타일은 동일하게 유지하되 모바일 터치 간섭 방지 */
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Pretendard', -apple-system, sans-serif;
+            background-color: #fff5f5;
+            overflow: hidden;
+            touch-action: manipulation; /* 브라우저 기본 더블탭 줌 방지 */
+        }
+        h1 { color: #ff4d4d; margin-bottom: 60px; font-size: 1.5rem; text-align: center; padding: 0 20px; }
+        
+        .btn-container { 
+            position: relative; 
+            width: 280px; 
+            height: 60px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+
+        button {
+            width: 100px;
+            height: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 12px;
+            border: none;
+            transition: all 0.15s ease-out;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn { background-color: #ff4d4d; color: white; }
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            position: absolute;
+            right: 0;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>오늘 나랑 데이트 할래? ❤️</h1>
+
+    <div class="btn-container">
+        <button id="yesBtn" onclick="celebrate()">응!!!</button>
+        <button id="noBtn">싫어</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+
+        const moveButton = (e) => {
+            // 모바일에서 터치 이벤트 발생 시 화면 스크롤이나 다른 동작 방지
+            if(e) e.preventDefault();
+
+            // 버튼의 크기
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            // 화면 전체 크기에서 버튼 크기를 뺀 가용 범위 계산
+            // 여백(Padding)을 20px 정도 주어 화면 끝에 딱 붙지 않게 함
+            const maxX = window.innerWidth - btnWidth - 20;
+            const maxY = window.innerHeight - btnHeight - 20;
+            
+            const randomX = Math.max(20, Math.random() * maxX);
+            const randomY = Math.max(20, Math.random() * maxY);
+            
+            noBtn.style.position = 'fixed'; 
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        };
+
+        // PC용: 마우스만 올려도 도망
+        noBtn.addEventListener('mouseover', moveButton);
+
+        // 모바일용: 손가락이 닿는 순간(touchstart) 도망
+        noBtn.addEventListener('touchstart', moveButton, {passive: false});
+
+        function celebrate() {
+            alert('히히 드디어 성공! ❤️');
+            // 여기에 커스텀 링크(예: 카톡)를 넣을 수 있습니다.
+        }
+    </script>
+</body>
+</html>
